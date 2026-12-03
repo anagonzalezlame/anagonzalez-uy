@@ -64,7 +64,8 @@ nav.wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;
 .navlinks a.sec[aria-current="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-.35rem;height:2px;background:var(--teal);border-radius:1px}
 @media (max-width:860px){.navlinks .hide-m{display:none}}
 @media (max-width:480px){.navlinks .hide-s{display:none}.navlinks{gap:.8rem}}
-@media (max-width:400px){nav.wrap{gap:.5rem}.wordmark{font-size:.98rem}.wordmark .mark{display:none}.navlinks{gap:.55rem}.lang button{padding:.42rem .5rem}}
+@media (max-width:400px){nav.wrap{gap:.5rem}.wordmark{font-size:.98rem;gap:.3rem}.wordmark .mark{width:1.5em;height:1.5em}.navlinks{gap:.55rem}.lang button{padding:.42rem .5rem}}
+@media (max-width:359px){.navlinks .hide-xs{display:none}}
 @media (forced-colors:active){
   .lang button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}
   .navlinks a.sec[aria-current="true"]::after{background:CanvasText}
@@ -237,7 +238,7 @@ footer{border-top:1px solid var(--line);padding-block:2rem}
       <li class="hide-m"><a class="sec" href="#profile" data-i18n="nav.profile">Profile</a></li>
       <li class="hide-m"><a class="sec" href="#leadership" data-i18n="nav.lead">Leadership</a></li>
       <li class="hide-m"><a class="sec" href="#talks" data-i18n="nav.talks">Talks</a></li>
-      <li><a class="sec" href="#contact" data-i18n="nav.contact">Contact</a></li>
+      <li class="hide-xs"><a class="sec" href="#contact" data-i18n="nav.contact">Contact</a></li>
       <li>
         <div class="lang" role="group" aria-label="Language">
           <button type="button" data-lang="en" aria-pressed="true" lang="en" aria-label="English">EN</button><button type="button" data-lang="es" aria-pressed="false" lang="es" aria-label="Español">ES</button>
