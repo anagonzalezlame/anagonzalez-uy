@@ -423,6 +423,20 @@ footer{border-top:1px solid var(--line);padding-block:2rem}
         </li>
         <li>
           <div>
+            <h3 id="w7-h">BDD Scenario Studio</h3>
+            <p class="stack">React, TypeScript, Cucumber, CodeMirror</p>
+            <p class="links">
+              <a href="https://github.com/anagonzalezlame/bdd-scenario-studio" target="_blank" rel="noopener" id="w7-repo" aria-labelledby="w7-repo w7-h" data-i18n="w.repo">View repository</a>
+            </p>
+          </div>
+          <dl class="case">
+            <div><dt data-i18n="w.prob">The problem</dt><dd data-i18n="w7.prob">Gherkin scenarios often describe clicks instead of behaviour, pack several actions into one, or end in “everything works”. Reviews catch it late and inconsistently.</dd></div>
+            <div><dt data-i18n="w.appr">The approach</dt><dd data-i18n="w7.appr">An editor that parses the file with the official Cucumber parser and checks it against 26 rules drawn from the Cucumber docs, the BRIEF principles and ISTQB. Each finding explains why it matters, the safe ones fix themselves, and a guided assistant writes new scenarios. Exports to .feature, Markdown, JSON and SARIF for GitHub.</dd></div>
+            <div><dt data-i18n="w.evid">The evidence</dt><dd data-i18n="w7.evid">76 unit, integration and property-based tests prove, for example, that formatting never changes what Cucumber runs and that every quick fix leaves valid Gherkin. 8 end-to-end tests with Playwright run in CI.</dd></div>
+          </dl>
+        </li>
+        <li>
+          <div>
             <h3 id="w2-h">PokeAPI QA Automation</h3>
             <p class="stack">Java, Cucumber, REST Assured, Playwright</p>
             <p class="links">
@@ -616,6 +630,9 @@ footer{border-top:1px solid var(--line);padding-block:2rem}
     'w5.prob':'Las técnicas de diseño de pruebas suelen enseñarse en teoría, derivar los casos a mano lleva tiempo y la cobertura casi nunca se mide.',
     'w5.appr':'Modelás una funcionalidad y el laboratorio deriva condiciones de prueba, ítems de cobertura y casos con particiones de equivalencia, valores límite, tablas de decisión, transición de estados o pairwise, según ISO/IEC/IEEE 29119-4 e ISTQB. Exporta a Xray, CSV, Markdown y Gherkin.',
     'w5.evid':'Los generadores de casos se verifican con pruebas basadas en propiedades (fast-check) y con pruebas end-to-end en CI. Cada técnica informa su porcentaje de cobertura.',
+    'w7.prob':'Los escenarios en Gherkin muchas veces describen clics en lugar de comportamiento, juntan varias acciones en una o terminan en «todo funciona». En la revisión se detecta tarde y con criterios dispares.',
+    'w7.appr':'Un editor que lee el archivo con el parser oficial de Cucumber y lo revisa con 26 reglas tomadas de la documentación de Cucumber, los principios BRIEF e ISTQB. Cada hallazgo explica por qué importa, los que se pueden corregir sin riesgo se corrigen solos y un asistente guiado escribe escenarios nuevos. Exporta a .feature, Markdown, JSON y SARIF para GitHub.',
+    'w7.evid':'76 pruebas unitarias, de integración y basadas en propiedades demuestran, por ejemplo, que formatear nunca cambia lo que ejecuta Cucumber y que cada corrección deja Gherkin válido. 8 pruebas end-to-end con Playwright corren en CI.',
     'w2.prob':'Muchas suites automatizadas solo las entiende quien las escribió.',
     'w2.appr':'18 escenarios de API (contrato con JSON Schema, tiempo de respuesta, casos negativos, paginación y solicitudes encadenadas) y 10 de interfaz con Page Objects, todos en Gherkin para que QA, desarrollo y producto puedan leerlos.',
     'w2.evid':'La suite corre cada semana en GitHub Actions y publica un reporte HTML, con una captura adjunta en cada escenario de interfaz que falla.',
