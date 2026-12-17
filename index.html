@@ -15,17 +15,22 @@
 <meta property="og:url" content="https://www.anagonzalez.uy/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.anagonzalez.uy/">
+<link rel="alternate" hreflang="en" href="https://www.anagonzalez.uy/">
+<link rel="alternate" hreflang="es" href="https://www.anagonzalez.uy/es">
+<link rel="alternate" hreflang="x-default" href="https://www.anagonzalez.uy/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_UY">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ana González Lamé", "jobTitle": "Senior QA Analyst", "url": "https://www.anagonzalez.uy/", "image": "https://www.anagonzalez.uy/ana.webp", "address": {"@type": "PostalAddress", "addressLocality": "Montevideo", "addressCountry": "UY"}, "knowsAbout": ["Software quality assurance", "Behavior-driven development", "API testing", "Exploratory testing", "Web accessibility"], "sameAs": ["https://www.linkedin.com/in/anagonzalezlame/", "https://github.com/anagonzalezlame", "https://anagonzalez.cv/"]}</script>
-<link rel="preload" href="fonts/inconsolata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inconsolata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Inconsolata';font-style:normal;font-display:swap;font-weight:200 900;src:url(fonts/inconsolata-latin-wght-normal.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Inconsolata';font-style:normal;font-display:swap;font-weight:200 900;src:url(/fonts/inconsolata-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(/fonts/inter-latin-wght-normal.woff2) format('woff2')}
 :root{
   color-scheme:light;
   --lilac:#b08bd8;
@@ -301,7 +306,7 @@ footer{border-top:2px solid var(--ink);padding-block:2rem}
       </div>
       <figure class="portrait">
         <div class="card">
-          <img src="ana.webp" width="540" height="554" alt="Ana González Lamé, arms crossed, wearing black round glasses and a white sweatshirt" data-i18n-alt="hero.alt">
+          <img src="/ana.webp" width="540" height="554" alt="Ana González Lamé, arms crossed, wearing black round glasses and a white sweatshirt" data-i18n-alt="hero.alt">
           <div class="tag"><div><b>Ana González Lamé</b><br><span>Senior QA Analyst</span></div><svg class="ico" aria-hidden="true"><use href="#i-face"/></svg></div>
         </div>
         <figcaption>Montevideo, UY</figcaption>
@@ -750,7 +755,10 @@ footer{border-top:2px solid var(--ink);padding-block:2rem}
   nodes.forEach(function(el){ var k = el.getAttribute('data-i18n'); if (!(k in EN)) EN[k] = el.innerHTML; });
   altNodes.forEach(function(el){ EN[el.getAttribute('data-i18n-alt')] = el.alt; });
   ariaNodes.forEach(function(el){ EN[el.getAttribute('data-i18n-aria')] = el.getAttribute('aria-label'); });
-  var titles = { en: document.title, es: 'Ana González Lamé, Senior QA' };
+  var titles = { en: document.title, es: 'Ana González Lamé, Senior QA Analyst' };
+  var descMeta = document.querySelector('meta[name="description"]'), canon = document.querySelector('link[rel="canonical"]');
+  var descs = { en: descMeta.content, es: 'QA senior en Montevideo, Uruguay. Testing BDD, de APIs y exploratorio, y ahora creciendo hacia la gestión de entregas y el liderazgo de equipos.' };
+  var isEsPath = /^\/es\/?$/.test(location.pathname);
 
   function setLang(lang){
     var d = lang === 'es' ? ES : EN;
@@ -759,14 +767,20 @@ footer{border-top:2px solid var(--ink);padding-block:2rem}
     ariaNodes.forEach(function(el){ var k = el.getAttribute('data-i18n-aria'); if (d[k] !== undefined) el.setAttribute('aria-label', d[k]); });
     document.documentElement.lang = lang;
     document.title = titles[lang];
+    descMeta.content = descs[lang];
+    canon.href = 'https://www.anagonzalez.uy/' + (lang === 'es' ? 'es' : '');
     document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     try { localStorage.setItem('ana-site-lang', lang); } catch (e) {}
   }
   document.querySelectorAll('.lang button').forEach(function(b){
-    b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+    b.addEventListener('click', function(){
+      setLang(b.dataset.lang);
+      try { history.replaceState(null, '', (b.dataset.lang === 'es' ? '/es' : '/') + location.hash); } catch (e) {}
+    });
   });
   var start = null;
-  try { start = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ana-site-lang'); } catch (e) {}
+  try { start = isEsPath ? 'es' : (new URLSearchParams(location.search).get('lang') || localStorage.getItem('ana-site-lang')); } catch (e) {}
+  if (isEsPath) start = 'es';
   if (start === 'es') setLang('es');
 
   /* Current section in the nav */
