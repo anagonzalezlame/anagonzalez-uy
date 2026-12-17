@@ -177,21 +177,27 @@ blockquote{margin:0;font-family:var(--title);font-weight:900;font-size:clamp(1.5
 }
 
 /* open work */
-.work{list-style:none;margin:0;padding:0;display:grid;gap:1.2rem}
-.work>li{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,2.2fr);gap:clamp(1rem,3vw,2.5rem);padding:1.6rem;border:2px solid var(--ink);border-radius:1.6rem}
-.work>li:nth-child(3n+1){box-shadow:8px 8px 0 var(--lilac)}
-.work>li:nth-child(3n+2){box-shadow:8px 8px 0 var(--lime)}
-.work>li:nth-child(3n){box-shadow:8px 8px 0 var(--coral)}
+.work{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;align-items:start}
+.work>li{display:flex;flex-direction:column;gap:.75rem;padding:1.5rem 1.6rem;border:2px solid var(--ink);border-radius:1.6rem;background:var(--bg)}
+.work>li:nth-child(4n+1){box-shadow:8px 8px 0 var(--lilac)}
+.work>li:nth-child(4n+2){box-shadow:8px 8px 0 var(--lime)}
+.work>li:nth-child(4n+3){box-shadow:8px 8px 0 var(--coral)}
+.work>li:nth-child(4n){box-shadow:8px 8px 0 var(--ink)}
 .work h3{font-size:1.4rem;line-height:1.1}
-.work .stack{font-family:var(--title);font-size:.95rem;margin-top:.4rem;color:var(--muted)}
-.work .links{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;margin-top:.9rem}
-.work a{font-family:var(--title);font-weight:600;font-size:1rem;text-decoration-color:var(--coral);text-decoration-thickness:3px;text-underline-offset:4px}
-.case{margin:0;display:grid;gap:.8rem}
-.case div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem}
+.work .stack{font-family:var(--title);font-size:.95rem;margin-top:-.35rem;color:var(--muted)}
+.work .links{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem}
+.work a{display:inline-flex;align-items:center;min-height:32px;font-family:var(--title);font-weight:600;font-size:1rem;text-decoration-color:var(--coral);text-decoration-thickness:3px;text-underline-offset:4px}
+.work details{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.work summary{display:flex;align-items:center;gap:.6rem;min-height:44px;cursor:pointer;list-style:none;font-family:var(--title);font-weight:900;font-size:1rem}
+.work summary::-webkit-details-marker{display:none}
+.work summary::before{content:"+";display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--lime);border:2px solid var(--ink);font-size:1.1rem;line-height:1;flex:none}
+.work details[open] summary::before{content:"\2212"}
+.work summary:hover{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:3px;text-underline-offset:4px}
+.case{margin:0 0 1rem;display:grid;gap:.8rem}
 .case dt{font-family:var(--title);font-weight:900;font-size:.98rem}
 .case dd{margin:0}
-@media (max-width:820px){.work>li{grid-template-columns:1fr;gap:1rem}}
-@media (max-width:520px){.case div{grid-template-columns:1fr;gap:.1rem}}
+@media (forced-colors:active){.work summary::before{border-color:CanvasText}}
+@media (max-width:860px){.work{grid-template-columns:1fr}}
 
 /* talks */
 .talks{--tg:clamp(1.4rem,3vw,2.2rem);--yc:4.6rem;list-style:none;margin:0;padding:0;position:relative}
@@ -240,6 +246,7 @@ footer{border-top:2px solid var(--ink);padding-block:2rem}
     <ul class="navlinks">
       <li class="hide-m"><a class="sec" href="#profile" data-i18n="nav.profile">Profile</a></li>
       <li class="hide-m"><a class="sec" href="#leadership" data-i18n="nav.lead">Leadership</a></li>
+      <li class="hide-m"><a class="sec" href="#work" data-i18n="nav.work">Work</a></li>
       <li class="hide-m"><a class="sec" href="#talks" data-i18n="nav.talks">Talks</a></li>
       <li class="hide-xs"><a class="sec" href="#contact" data-i18n="nav.contact">Contact</a></li>
       <li>
@@ -412,96 +419,97 @@ footer{border-top:2px solid var(--ink);padding-block:2rem}
       </div>
       <ul class="work">
         <li>
-          <div>
-            <h3 id="w4-h">Test Plan Wizard</h3>
-            <p class="stack">React, TypeScript, Playwright</p>
-            <p class="links">
+          <h3 id="w4-h">Test Plan Wizard</h3>
+          <p class="stack">React, TypeScript, Playwright</p>
+          <p data-i18n="w4.prob">Writing a test plan from a blank page is slow, and it is easy to forget sections the standards expect, such as suspension criteria or project risks.</p>
+          <details>
+            <summary><span data-i18n="w.more">How I approached it</span></summary>
+            <dl class="case">
+              <div><dt data-i18n="w.appr">The approach</dt><dd data-i18n="w4.appr">A step-by-step wizard structured after ISO/IEC/IEEE 29119-3 or IEEE 829, with a 5×5 risk matrix, a live preview that flags missing sections, and export to Markdown or PDF.</dd></div>
+              <div><dt data-i18n="w.evid">The evidence</dt><dd data-i18n="w4.evid">26 unit and integration tests and 5 end-to-end tests with Playwright run in CI on every change. Keyboard accessible and responsive down to 320 px.</dd></div>
+            </dl>
+          </details>
+          <p class="links">
               <a href="https://wiz.anagonzalez.uy" target="_blank" rel="noopener" id="w4-demo" aria-labelledby="w4-demo w4-h" data-i18n="w.demo">Try it live</a>
               <a href="https://github.com/anagonzalezlame/test-plan-wizard" target="_blank" rel="noopener" id="w4-repo" aria-labelledby="w4-repo w4-h" data-i18n="w.repo">View repository</a>
             </p>
-          </div>
-          <dl class="case">
-            <div><dt data-i18n="w.prob">The problem</dt><dd data-i18n="w4.prob">Writing a test plan from a blank page is slow, and it is easy to forget sections the standards expect, such as suspension criteria or project risks.</dd></div>
-            <div><dt data-i18n="w.appr">The approach</dt><dd data-i18n="w4.appr">A step-by-step wizard structured after ISO/IEC/IEEE 29119-3 or IEEE 829, with a 5×5 risk matrix, a live preview that flags missing sections, and export to Markdown or PDF.</dd></div>
-            <div><dt data-i18n="w.evid">The evidence</dt><dd data-i18n="w4.evid">26 unit and integration tests and 5 end-to-end tests with Playwright run in CI on every change. Keyboard accessible and responsive down to 320 px.</dd></div>
-          </dl>
         </li>
         <li>
-          <div>
-            <h3 id="w5-h">Test Design Lab</h3>
-            <p class="stack" data-i18n="w5.s">React, TypeScript, property-based testing</p>
-            <p class="links">
+          <h3 id="w5-h">Test Design Lab</h3>
+          <p class="stack" data-i18n="w5.s">React, TypeScript, property-based testing</p>
+          <p data-i18n="w5.prob">Test design techniques are usually taught in theory. Deriving the cases by hand takes time, and coverage is rarely measured.</p>
+          <details>
+            <summary><span data-i18n="w.more">How I approached it</span></summary>
+            <dl class="case">
+              <div><dt data-i18n="w.appr">The approach</dt><dd data-i18n="w5.appr">You model a feature and the lab derives test conditions, coverage items and test cases with equivalence partitioning, boundary values, decision tables, state transitions or pairwise, following ISO/IEC/IEEE 29119-4 and ISTQB. Exports to Xray, CSV, Markdown and Gherkin.</dd></div>
+              <div><dt data-i18n="w.evid">The evidence</dt><dd data-i18n="w5.evid">The case generators are checked with property-based tests (fast-check), plus end-to-end tests in CI. Each technique reports its coverage percentage.</dd></div>
+            </dl>
+          </details>
+          <p class="links">
               <a href="https://github.com/anagonzalezlame/test-design-lab" target="_blank" rel="noopener" id="w5-repo" aria-labelledby="w5-repo w5-h" data-i18n="w.repo">View repository</a>
             </p>
-          </div>
-          <dl class="case">
-            <div><dt data-i18n="w.prob">The problem</dt><dd data-i18n="w5.prob">Test design techniques are usually taught in theory. Deriving the cases by hand takes time, and coverage is rarely measured.</dd></div>
-            <div><dt data-i18n="w.appr">The approach</dt><dd data-i18n="w5.appr">You model a feature and the lab derives test conditions, coverage items and test cases with equivalence partitioning, boundary values, decision tables, state transitions or pairwise, following ISO/IEC/IEEE 29119-4 and ISTQB. Exports to Xray, CSV, Markdown and Gherkin.</dd></div>
-            <div><dt data-i18n="w.evid">The evidence</dt><dd data-i18n="w5.evid">The case generators are checked with property-based tests (fast-check), plus end-to-end tests in CI. Each technique reports its coverage percentage.</dd></div>
-          </dl>
         </li>
         <li>
-          <div>
-            <h3 id="w7-h">BDD Scenario Studio</h3>
-            <p class="stack">React, TypeScript, Cucumber, CodeMirror</p>
-            <p class="links">
+          <h3 id="w7-h">BDD Scenario Studio</h3>
+          <p class="stack">React, TypeScript, Cucumber, CodeMirror</p>
+          <p data-i18n="w7.prob">Gherkin scenarios often describe clicks instead of behaviour, pack several actions into one, or end in “everything works”. Reviews catch it late and inconsistently.</p>
+          <details>
+            <summary><span data-i18n="w.more">How I approached it</span></summary>
+            <dl class="case">
+              <div><dt data-i18n="w.appr">The approach</dt><dd data-i18n="w7.appr">An editor that parses the file with the official Cucumber parser and checks it against 26 rules drawn from the Cucumber docs, the BRIEF principles and ISTQB. Each finding explains why it matters, the safe ones fix themselves, and a guided assistant writes new scenarios. Exports to .feature, Markdown, JSON and SARIF for GitHub.</dd></div>
+              <div><dt data-i18n="w.evid">The evidence</dt><dd data-i18n="w7.evid">76 unit, integration and property-based tests prove, for example, that formatting never changes what Cucumber runs and that every quick fix leaves valid Gherkin. 8 end-to-end tests with Playwright run in CI.</dd></div>
+            </dl>
+          </details>
+          <p class="links">
               <a href="https://github.com/anagonzalezlame/bdd-scenario-studio" target="_blank" rel="noopener" id="w7-repo" aria-labelledby="w7-repo w7-h" data-i18n="w.repo">View repository</a>
             </p>
-          </div>
-          <dl class="case">
-            <div><dt data-i18n="w.prob">The problem</dt><dd data-i18n="w7.prob">Gherkin scenarios often describe clicks instead of behaviour, pack several actions into one, or end in “everything works”. Reviews catch it late and inconsistently.</dd></div>
-            <div><dt data-i18n="w.appr">The approach</dt><dd data-i18n="w7.appr">An editor that parses the file with the official Cucumber parser and checks it against 26 rules drawn from the Cucumber docs, the BRIEF principles and ISTQB. Each finding explains why it matters, the safe ones fix themselves, and a guided assistant writes new scenarios. Exports to .feature, Markdown, JSON and SARIF for GitHub.</dd></div>
-            <div><dt data-i18n="w.evid">The evidence</dt><dd data-i18n="w7.evid">76 unit, integration and property-based tests prove, for example, that formatting never changes what Cucumber runs and that every quick fix leaves valid Gherkin. 8 end-to-end tests with Playwright run in CI.</dd></div>
-          </dl>
         </li>
         <li>
-          <div>
-            <h3 id="w2-h">PokeAPI QA Automation</h3>
-            <p class="stack">Java, Cucumber, REST Assured, Playwright</p>
-            <p class="links">
+          <h3 id="w2-h">PokeAPI QA Automation</h3>
+          <p class="stack">Java, Cucumber, REST Assured, Playwright</p>
+          <p data-i18n="w2.prob">Automated suites are often readable only by the person who wrote them.</p>
+          <details>
+            <summary><span data-i18n="w.more">How I approached it</span></summary>
+            <dl class="case">
+              <div><dt data-i18n="w.appr">The approach</dt><dd data-i18n="w2.appr">18 API scenarios (JSON Schema contract, response time, negative cases, pagination, chained requests) and 10 UI scenarios with Page Objects, all written in Gherkin so QA, development and product can read them.</dd></div>
+              <div><dt data-i18n="w.evid">The evidence</dt><dd data-i18n="w2.evid">The suite runs every week on GitHub Actions and publishes an HTML report, with a screenshot attached to every failed UI scenario.</dd></div>
+            </dl>
+          </details>
+          <p class="links">
               <a href="https://github.com/anagonzalezlame/pokeapi-qa-automation" target="_blank" rel="noopener" id="w2-repo" aria-labelledby="w2-repo w2-h" data-i18n="w.repo">View repository</a>
             </p>
-          </div>
-          <dl class="case">
-            <div><dt data-i18n="w.prob">The problem</dt><dd data-i18n="w2.prob">Automated suites are often readable only by the person who wrote them.</dd></div>
-            <div><dt data-i18n="w.appr">The approach</dt><dd data-i18n="w2.appr">18 API scenarios (JSON Schema contract, response time, negative cases, pagination, chained requests) and 10 UI scenarios with Page Objects, all written in Gherkin so QA, development and product can read them.</dd></div>
-            <div><dt data-i18n="w.evid">The evidence</dt><dd data-i18n="w2.evid">The suite runs every week on GitHub Actions and publishes an HTML report, with a screenshot attached to every failed UI scenario.</dd></div>
-          </dl>
         </li>
         <li>
-          <div>
-            <h3 id="w1-h">Quality Engineering Playbook</h3>
-            <p class="stack" data-i18n="w1.s">Strategy, BDD, API testing, QX</p>
-            <p class="links">
+          <h3 id="w1-h">Quality Engineering Playbook</h3>
+          <p class="stack" data-i18n="w1.s">Strategy, BDD, API testing, QX</p>
+          <p data-i18n="w1.prob">Junior testers often learn a team’s process by asking around, and every team explains it differently.</p>
+          <details>
+            <summary><span data-i18n="w.more">How I approached it</span></summary>
+            <dl class="case">
+              <div><dt data-i18n="w.appr">The approach</dt><dd data-i18n="w1.appr">An open guide to test strategy, agile ceremonies, writing Gherkin, Quality Experience and day-to-day tools, written for any team to copy and adapt.</dd></div>
+              <div><dt data-i18n="w.evid">The evidence</dt><dd data-i18n="w1.evid">It grew out of the upskilling courses I ran for more than ten junior QAs at Globant.</dd></div>
+            </dl>
+          </details>
+          <p class="links">
               <a href="https://github.com/anagonzalezlame/quality-engineering-playbook" target="_blank" rel="noopener" id="w1-repo" aria-labelledby="w1-repo w1-h" data-i18n="w.repo">View repository</a>
             </p>
-          </div>
-          <dl class="case">
-            <div><dt data-i18n="w.prob">The problem</dt><dd data-i18n="w1.prob">Junior testers often learn a team’s process by asking around, and every team explains it differently.</dd></div>
-            <div><dt data-i18n="w.appr">The approach</dt><dd data-i18n="w1.appr">An open guide to test strategy, agile ceremonies, writing Gherkin, Quality Experience and day-to-day tools, written for any team to copy and adapt.</dd></div>
-            <div><dt data-i18n="w.evid">The evidence</dt><dd data-i18n="w1.evid">It grew out of the upskilling courses I ran for more than ten junior QAs at Globant.</dd></div>
-          </dl>
         </li>
         <li>
-          <div>
-            <h3 id="w3-h" data-i18n="w3.h">LED panel projects</h3>
-            <p class="stack">Python, Claude Code</p>
-            <p class="links">
+          <h3 id="w3-h" data-i18n="w3.h">LED panel projects</h3>
+          <p class="stack">Python, Claude Code</p>
+          <p data-i18n="w3.p">A side project. Small programs for a 96×16 LED panel, built by talking with an AI: a desk clock with weather and email, a Spotify ticker and prompt-to-pixel-art.</p>
+          <p class="links">
               <a href="https://github.com/anagonzalezlame/led-projects" target="_blank" rel="noopener" id="w3-repo" aria-labelledby="w3-repo w3-h" data-i18n="w.repo">View repository</a>
             </p>
-          </div>
-          <p data-i18n="w3.p">A side project. Small programs for a 96×16 LED panel, built by talking with an AI: a desk clock with weather and email, a Spotify ticker and prompt-to-pixel-art.</p>
         </li>
         <li>
-          <div>
-            <h3 id="w6-h" data-i18n="w6.h">Audio twin finder</h3>
-            <p class="stack">JavaScript, Vercel, Resend</p>
-            <p class="links">
+          <h3 id="w6-h" data-i18n="w6.h">Audio twin finder</h3>
+          <p class="stack">JavaScript, Vercel, Resend</p>
+          <p data-i18n="w6.p">A side project, built by talking with an AI. When Spotify Wrapped 2026 introduced audio twins, I made a site where people upload their twin’s cards and find each other. It reads the screenshots in the browser, matches profiles in Spanish and English, and shares contact details only when both people agree.</p>
+          <p class="links">
               <a href="https://sonoro.anagonzalez.uy" target="_blank" rel="noopener" id="w6-demo" aria-labelledby="w6-demo w6-h" data-i18n="w.demo">Try it live</a>
               <a href="https://github.com/anagonzalezlame/gemelosonoro" target="_blank" rel="noopener" id="w6-repo" aria-labelledby="w6-repo w6-h" data-i18n="w.repo">View repository</a>
             </p>
-          </div>
-          <p data-i18n="w6.p">A side project, built by talking with an AI. When Spotify Wrapped 2026 introduced audio twins, I made a site where people upload their twin’s cards and find each other. It reads the screenshots in the browser, matches profiles in Spanish and English, and shares contact details only when both people agree.</p>
         </li>
       </ul>
     </div>
@@ -606,7 +614,7 @@ footer{border-top:2px solid var(--ink);padding-block:2rem}
 
   var ES = {
     'skip':'Saltar al contenido',
-    'nav.profile':'Perfil','nav.lead':'Liderazgo','nav.talks':'Charlas','nav.contact':'Contacto',
+    'nav.profile':'Perfil','nav.lead':'Liderazgo','nav.talks':'Charlas','nav.work':'Proyectos','nav.contact':'Contacto',
     'hero.status':'<b>Disponible para nuevos equipos.</b> Remoto, desde Montevideo.',
     'hero.h1':'<span class="line">El detalle importa.</span><span class="line">Lo cuida una <span class="who">persona.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10"/></svg></span></span>',
     'hero.sub':'Más de ocho años encontrando lo que un caso automático no busca, y explicándolo para que todo el equipo lo entienda.',
@@ -651,7 +659,7 @@ footer{border-top:2px solid var(--ink);padding-block:2rem}
     'work.h2':'Trabajo a la vista.',
     'work.p':'Proyectos en mi GitHub que cualquier persona puede leer, ejecutar y reutilizar.',
     'w.prob':'El problema','w.appr':'El enfoque','w.evid':'La evidencia',
-    'w.repo':'Ver repositorio','w.demo':'Probarlo en línea',
+    'w.repo':'Ver repositorio','w.more':'Cómo lo encaré','w.demo':'Probarlo en línea',
     'w4.prob':'Escribir un plan de pruebas desde cero lleva tiempo, y es fácil olvidar secciones que las normas esperan, como los criterios de suspensión o los riesgos del proyecto.',
     'w4.appr':'Un asistente paso a paso estructurado según ISO/IEC/IEEE 29119-3 o IEEE 829, con matriz de riesgos de 5×5, vista previa en vivo que marca las secciones incompletas y exportación a Markdown o PDF.',
     'w4.evid':'26 pruebas unitarias y de integración y 5 pruebas end-to-end con Playwright corren en CI con cada cambio. Se puede usar con teclado y se adapta hasta 320 px de ancho.',
@@ -729,7 +737,7 @@ footer{border-top:2px solid var(--ink);padding-block:2rem}
         links.forEach(function(a){ a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id)); });
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
-    ['profile','leadership','talks','contact'].forEach(function(id){ var s = document.getElementById(id); if (s) io.observe(s); });
+    ['profile','leadership','work','talks','contact'].forEach(function(id){ var s = document.getElementById(id); if (s) io.observe(s); });
   }
 })();
 </script>
