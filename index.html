@@ -153,13 +153,21 @@ blockquote{margin:0;font-family:var(--title);font-weight:900;font-size:clamp(1.5
 .practice li strong{color:#fff}
 .practice a,.track a{color:#fff;text-decoration-color:var(--lime);text-decoration-thickness:2px;text-underline-offset:3px}
 .track{list-style:none;margin:0;padding:0}
-.track li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:1.2rem;padding:1.4rem 0;border-top:1px solid #ffffff2e}
+.track li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:1.2rem;padding:1rem 0;border-top:1px solid #ffffff2e}
 .track li:last-child{border-bottom:1px solid #ffffff2e}
 .track .yr{font-family:var(--title);font-weight:900;color:var(--lime);font-size:1.1rem}
 .track h3{font-size:1.3rem;line-height:1.15}
 .track .by{color:var(--on-dark);font-size:.92rem;margin-top:.2rem}
-.track .what{color:var(--on-dark);margin-top:.55rem;font-size:.98rem;max-width:56ch}
-.track a{display:inline-block;margin-top:.55rem;font-family:var(--title);font-weight:600}
+.track .what{color:var(--on-dark);margin:.1rem 0 .4rem;font-size:.98rem;max-width:56ch}
+.track .acts{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.6rem;margin-top:.3rem}
+.track details[open]{flex-basis:100%}
+.track summary{display:inline-flex;align-items:center;gap:.55rem;min-height:2.25rem;cursor:pointer;list-style:none;font-family:var(--title);font-weight:600;font-size:.95rem;color:#fff}
+.track summary::-webkit-details-marker{display:none}
+.track summary::before{content:"+";display:grid;place-items:center;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--lime);color:var(--ink);font-family:var(--title);font-weight:900;font-size:1rem;line-height:1;flex:none}
+.track details[open] summary::before{content:"\2212"}
+.track summary:hover{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:2px;text-underline-offset:3px}
+@media (forced-colors:active){.track summary::before{border:1px solid CanvasText}}
+.track a{display:inline-block;margin-top:0;font-family:var(--title);font-weight:600}
 
 /* credentials */
 .creds{width:100%;border-collapse:collapse}
@@ -353,7 +361,11 @@ footer{border-top:2px solid var(--ink);padding-block:2rem}
             <div>
               <h3 data-i18n="t1.h">Despegadas, inclusive leadership program</h3>
               <p class="by" data-i18n="t1.by">Empathy, funded by INEFOP</p>
-              <p class="what" data-i18n="t1.p">Four months on inclusive leadership with a gender perspective, strategic skills, mentoring, and an applied leadership project.</p>
+              <div class="acts">
+                <details><summary><span data-i18n="t.more">What it covered</span></summary>
+                <p class="what" data-i18n="t1.p">Four months on inclusive leadership with a gender perspective, strategic skills, mentoring, and an applied leadership project.</p>
+              </details>
+              </div>
             </div>
           </li>
           <li>
@@ -361,8 +373,12 @@ footer{border-top:2px solid var(--ink);padding-block:2rem}
             <div>
               <h3 id="t2-h">Google Stakeholder Management</h3>
               <p class="by" data-i18n="t2.by">Google, professional specialization</p>
-              <p class="what" data-i18n="t2.p">Stakeholder analysis, communication planning, RACI charts and leading inclusive teams.</p>
+              <div class="acts">
+                <details><summary><span data-i18n="t.more">What it covered</span></summary>
+                <p class="what" data-i18n="t2.p">Stakeholder analysis, communication planning, RACI charts and leading inclusive teams.</p>
+              </details>
               <a href="https://coursera.org/verify/specialization/HJ6TH0GF27W6" target="_blank" rel="noopener" id="t2-a" aria-labelledby="t2-a t2-h" data-i18n="verify">Verify credential</a>
+              </div>
             </div>
           </li>
           <li>
@@ -370,7 +386,11 @@ footer{border-top:2px solid var(--ink);padding-block:2rem}
             <div>
               <h3>Generative AI Leader</h3>
               <p class="by" data-i18n="t3.by">Google Cloud certification, valid until 2028</p>
-              <p class="what" data-i18n="t3.p">Deciding where generative AI belongs in a team’s work, and how to adopt it responsibly.</p>
+              <div class="acts">
+                <details><summary><span data-i18n="t.more">What it covered</span></summary>
+                <p class="what" data-i18n="t3.p">Deciding where generative AI belongs in a team’s work, and how to adopt it responsibly.</p>
+              </details>
+              </div>
             </div>
           </li>
           <li>
@@ -378,8 +398,12 @@ footer{border-top:2px solid var(--ink);padding-block:2rem}
             <div>
               <h3 id="t4-h">Google Project Management</h3>
               <p class="by" data-i18n="t4.by">Google, professional certificate</p>
-              <p class="what" data-i18n="t4.p">Initiating, planning and running both traditional and agile projects.</p>
+              <div class="acts">
+                <details><summary><span data-i18n="t.more">What it covered</span></summary>
+                <p class="what" data-i18n="t4.p">Initiating, planning and running both traditional and agile projects.</p>
+              </details>
               <a href="https://coursera.org/verify/professional-cert/VYEU8L3EF72T" target="_blank" rel="noopener" id="t4-a" aria-labelledby="t4-a t4-h" data-i18n="verify">Verify credential</a>
+              </div>
             </div>
           </li>
         </ol>
@@ -651,6 +675,7 @@ footer{border-top:2px solid var(--ink);padding-block:2rem}
     't4.by':'Google, certificado profesional',
     't4.p':'Iniciar, planificar y llevar adelante proyectos tradicionales y ágiles.',
     'verify':'Verificar credencial',
+    't.more':'Qué incluyó',
     'cred.h2':'Aprender también es parte del trabajo.',
     'cred.p':'Credenciales de testing, de la más reciente a la más antigua.',
     'cred.th1':'Año','cred.th2':'Credencial','cred.th3':'Emitida por',
