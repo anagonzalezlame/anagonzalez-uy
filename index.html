@@ -102,6 +102,14 @@ nav.wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;
 .card .tag span{font-family:var(--body);font-weight:300;font-size:.95rem}
 .card .tag .ico{width:2.4rem;height:2.8rem}
 .portrait figcaption{position:absolute;right:-.5rem;top:1rem;background:var(--coral);color:var(--on-coral);font-family:var(--title);font-weight:900;font-size:.95rem;padding:.4rem .9rem;border-radius:999px;border:2px solid var(--ink);transform:rotate(4deg)}
+.card,.portrait figcaption,.card .tag .ico{transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .45s cubic-bezier(.34,1.56,.64,1)}
+@media (hover:hover){
+  .portrait:hover .card{transform:rotate(0deg) translate(-4px,-8px);box-shadow:16px 20px 0 var(--lilac)}
+  .portrait:hover figcaption{transform:rotate(-3deg) translate(6px,-6px) scale(1.06)}
+  .portrait:hover .card .tag .ico{animation:nod .7s ease-in-out .15s}
+}
+@keyframes nod{0%,100%{transform:rotate(0)}30%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.card,.portrait figcaption{transition:box-shadow .2s linear}.portrait:hover .card,.portrait:hover figcaption{transform:rotate(-3deg)}.portrait:hover figcaption{transform:rotate(4deg)}.portrait:hover .card .tag .ico{animation:none}}
 @media (prefers-reduced-motion:reduce){.hero h1 .who path{animation:none;stroke-dashoffset:0}}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr}.portrait{width:min(100%,320px);margin-top:1rem}}
 
