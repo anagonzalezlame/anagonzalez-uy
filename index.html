@@ -206,17 +206,20 @@ blockquote{margin:0;font-family:var(--title);font-weight:900;font-size:clamp(1.5
 }
 
 /* open work */
-.work{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;align-items:start}
-.work>li{display:flex;flex-direction:column;gap:.75rem;padding:1.5rem 1.6rem;border:2px solid var(--ink);border-radius:1.6rem;background:var(--bg)}
+.work{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.4rem;align-items:stretch}
+.work>li{grid-column:span 2;display:flex;flex-direction:column;gap:.75rem;padding:1.5rem 1.6rem;border:2px solid var(--ink);border-radius:1.6rem;background:var(--bg)}
+.work>li.wide{grid-column:span 4}
+.work>li.wide .case{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.6rem}
 .work>li:nth-child(4n+1){box-shadow:8px 8px 0 var(--lilac)}
 .work>li:nth-child(4n+2){box-shadow:8px 8px 0 var(--lime)}
 .work>li:nth-child(4n+3){box-shadow:8px 8px 0 var(--coral)}
 .work>li:nth-child(4n){box-shadow:8px 8px 0 var(--ink)}
 .work h3{font-size:1.4rem;line-height:1.1}
 .work .stack{font-family:var(--title);font-size:.95rem;margin-top:-.35rem;color:var(--muted)}
-.work .links{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem}
+.work .links{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin-top:auto}
 .work a{display:inline-flex;align-items:center;min-height:32px;font-family:var(--title);font-weight:600;font-size:1rem;text-decoration-color:var(--coral);text-decoration-thickness:3px;text-underline-offset:4px}
-.work details{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.work details{margin-top:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.work details~.links{margin-top:0}
 .work summary{display:flex;align-items:center;gap:.6rem;min-height:44px;cursor:pointer;list-style:none;font-family:var(--title);font-weight:900;font-size:1rem}
 .work summary::-webkit-details-marker{display:none}
 .work summary::before{content:"+";display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--lime);border:2px solid var(--ink);font-size:1.1rem;line-height:1;flex:none}
@@ -226,7 +229,8 @@ blockquote{margin:0;font-family:var(--title);font-weight:900;font-size:clamp(1.5
 .case dt{font-family:var(--title);font-weight:900;font-size:.98rem}
 .case dd{margin:0}
 @media (forced-colors:active){.work summary::before{border-color:CanvasText}}
-@media (max-width:860px){.work{grid-template-columns:1fr}}
+@media (max-width:1000px){.work{grid-template-columns:repeat(2,minmax(0,1fr))}.work>li,.work>li.wide{grid-column:auto}.work>li:first-child{grid-column:1/-1}.work>li.wide:not(:first-child) .case{grid-template-columns:1fr}}
+@media (max-width:700px){.work{grid-template-columns:1fr}.work>li:first-child{grid-column:auto}.work>li.wide .case{grid-template-columns:1fr}}
 
 /* talks */
 .talks{--tg:clamp(1.4rem,3vw,2.2rem);--yc:4.6rem;list-style:none;margin:0;padding:0;position:relative}
@@ -463,7 +467,7 @@ footer{border-top:2px solid var(--ink);padding-block:2rem}
         </div>
       </div>
       <ul class="work">
-        <li>
+        <li class="wide">
           <h3 id="w4-h">Test Plan Wizard</h3>
           <p class="stack">React, TypeScript, Playwright</p>
           <p data-i18n="w4.prob">Writing a test plan from a blank page is slow, and it is easy to forget sections the standards expect, such as suspension criteria or project risks.</p>
@@ -547,7 +551,7 @@ footer{border-top:2px solid var(--ink);padding-block:2rem}
               <a href="https://github.com/anagonzalezlame/led-projects" target="_blank" rel="noopener" id="w3-repo" aria-labelledby="w3-repo w3-h" data-i18n="w.repo">View repository</a>
             </p>
         </li>
-        <li>
+        <li class="wide">
           <h3 id="w6-h" data-i18n="w6.h">Audio twin finder</h3>
           <p class="stack">JavaScript, Vercel, Resend</p>
           <p data-i18n="w6.p">A side project, built by talking with an AI. When Spotify Wrapped 2026 introduced audio twins, I made a site where people upload their twin’s cards and find each other. It reads the screenshots in the browser, matches profiles in Spanish and English, and shares contact details only when both people agree.</p>
